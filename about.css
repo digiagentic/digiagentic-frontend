@@ -60,3 +60,45 @@
   .cms-numbered-card { transition: none; }
   .cms-numbered-card:hover { transform: none; }
 }
+
+/* ---- Founder profile ---- */
+.founder-card { display: grid; grid-template-columns: minmax(240px, 360px) 1fr; overflow: hidden; border: 1px solid var(--page-rule); border-radius: 18px; background: #fff; box-shadow: 0 14px 36px rgba(33,36,103,.08); }
+.founder-photo { min-height: 100%; background: linear-gradient(150deg, var(--page-indigo), var(--page-teal)); }
+.founder-photo img, .founder-photo svg { display: block; width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+.founder-photo svg { fill: rgba(255,255,255,.28); }
+.founder-copy { padding: clamp(24px, 4vw, 48px); }
+.founder .founder-copy h2 { margin: 0 0 18px; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.2; }
+.founder .founder-name { margin: 0 0 16px; font-family: "Poppins", Arial, sans-serif; }
+.founder-name b { display: block; color: var(--page-indigo); font-size: 1.1rem; font-weight: 600; }
+.founder-name span { color: var(--page-teal); font-size: .9rem; font-weight: 500; }
+.founder .founder-story p { margin: 0 0 12px; color: var(--page-slate); line-height: 1.75; }
+.founder .founder-story ul { margin: 0 0 12px; padding-left: 22px; color: var(--page-slate); }
+.founder .founder-copy h3 { margin: 20px 0 10px; color: var(--page-indigo); font-family: "Poppins", Arial, sans-serif; font-size: .95rem; font-weight: 600; }
+.founder-skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.founder-skills li { padding: 6px 13px; border-radius: 999px; background: var(--page-mist); color: var(--page-indigo); font-family: "Poppins", Arial, sans-serif; font-size: .82rem; font-weight: 500; }
+.founder-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.founder-link { display: inline-flex; min-height: 46px; align-items: center; padding: 10px 16px; border: 1px solid rgba(33,36,103,.25); border-radius: 7px; color: var(--page-indigo); font-family: "Poppins", Arial, sans-serif; font-size: .86rem; font-weight: 600; text-decoration: none; }
+.founder-link:hover { border-color: var(--page-teal); color: var(--page-teal); }
+@media (max-width: 860px) {
+  .founder-card { grid-template-columns: 1fr; }
+  .founder-photo img, .founder-photo svg { height: 320px; min-height: 0; object-position: top; }
+}
+
+/* ---- Founder page: education, experience, certificates, skills ---- */
+.profile-head { margin: 0 0 24px; }
+.profile-section .profile-head h2 { margin: 6px 0 0; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.2; }
+.profile-timeline { position: relative; display: grid; gap: 14px; margin: 0; padding: 0 0 0 26px; list-style: none; }
+.profile-timeline::before { content: ""; position: absolute; top: 10px; bottom: 10px; left: 6px; width: 2px; background: linear-gradient(180deg, var(--page-gold), var(--page-teal)); }
+.profile-timeline li { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 6px 24px; padding: 20px 24px; border: 1px solid var(--page-rule); border-radius: 14px; background: #fff; }
+.profile-timeline li::before { content: ""; position: absolute; top: 26px; left: -26px; width: 14px; height: 14px; border: 3px solid var(--page-teal); border-radius: 50%; background: #fff; }
+.profile-timeline li > div:only-child { grid-column: 1 / -1; }
+.profile-section .profile-period { margin: 0; color: var(--page-teal); font-family: "Poppins", Arial, sans-serif; font-size: .88rem; font-weight: 600; line-height: 1.6; }
+.profile-section h3 { margin: 0; color: var(--page-indigo); font-family: "Poppins", Arial, sans-serif; font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+.profile-section .profile-place { margin: 2px 0 0; color: var(--page-indigo); font-size: .92rem; }
+.profile-section .profile-text { margin: 8px 0 0; color: var(--page-slate); font-size: .95rem; line-height: 1.7; }
+.skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.skill-group { padding: 22px; border: 1px solid var(--page-rule); border-top: 3px solid var(--page-gold); border-radius: 14px; background: #fff; }
+.skill-group h3 { margin: 0 0 14px; }
+@media (max-width: 620px) {
+  .profile-timeline li { grid-template-columns: 1fr; padding: 18px; }
+}
