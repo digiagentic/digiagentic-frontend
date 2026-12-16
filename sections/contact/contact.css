@@ -51,6 +51,14 @@
   font-weight: 400;
 }
 
+.form-field label .form-required {
+  color: #c0392b;
+}
+
+.form-field [aria-invalid="true"] {
+  border-color: #c0392b;
+}
+
 .form-field input,
 .form-field textarea {
   display: block;
@@ -62,7 +70,7 @@
   background: #ffffff;
   color: var(--page-ink);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 16px; /* below 16px, iPhones zoom in on focus */
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 

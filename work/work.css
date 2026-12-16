@@ -48,7 +48,7 @@
   position: sticky; top: 0; z-index: 20; background: #fff;
   border-bottom: 1px solid var(--page-rule, rgba(33,36,103,.12));
 }
-.wk-filters-in { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 0; }
+.wk-filters-in { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 16px; }
 .wk-fbtn {
   font-family: "Poppins", sans-serif; font-size: .86rem; font-weight: 500; cursor: pointer;
   border: 1.5px solid var(--page-rule, rgba(33,36,103,.14)); background: #fff;
@@ -180,3 +180,7 @@
 @media (prefers-reduced-motion: reduce) {
   .wk-card, .wk-fbtn, .wk-svc { transition: none; }
 }
+
+/* Readable small labels */
+.wk-kick { color: #1a6e6d; }
+.wk-pill--type { color: #8a5600; }

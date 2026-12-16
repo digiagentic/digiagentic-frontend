@@ -9,7 +9,7 @@
   --page-ink: #0d0d12;
   --page-gold: #fbc731;
   --page-teal: #208281;
-  --page-slate: #6b7186;
+  --page-slate: #666c80;
   --page-mist: #f5f6fa;
   --page-rule: rgba(33, 36, 103, 0.16);
   --page-content-width: 1600px;
@@ -201,7 +201,7 @@ body {
 
 .section-kicker {
   margin: 0 0 16px;
-  color: var(--page-teal);
+  color: #1a6e6d; /* teal, slightly darker so small text is readable */
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -571,3 +571,32 @@ body {
 }
 .site-search-close:hover { background: #f5f6fa; color: #212467; }
 #pf-search { margin-top: 6px; }
+
+/* ---- UX fixes ---- */
+/* Space between the small label and the heading below it (the p reset above removes it) */
+.landing-page .section-kicker {
+  margin-bottom: 12px;
+}
+/* Stops moving decoration from making the page slide sideways */
+.landing-page { overflow-x: clip; }
+
+/* Keyboard users: first Tab shows a link that jumps past the menu */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 5000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #212467;
+  color: #ffffff;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 0.9rem;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* More paragraph margins that the reset above removes */
+.landing-page .service-detail-eyebrow { margin-bottom: 12px; }
+.landing-page .error-text,
+.landing-page .thankyou-text { margin-bottom: 28px; }

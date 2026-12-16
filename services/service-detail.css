@@ -44,8 +44,8 @@
 .svc-sec-head h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3vw, 2.3rem); }
 .svc-sec-head > p { margin: 0; color: var(--page-slate); font-size: 1.02rem; }
 
-/* ---- Cards (4 per row desktop, 2 + "View all" on mobile) ---- */
-.svc-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+/* ---- Cards (4 per row desktop, 2 on tablet, 1 on mobile with "View all") ---- */
+.svc-cards { scroll-margin-top: 100px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .svc-card { display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(33,36,103,.14); border-radius: 14px; overflow: hidden; box-shadow: 0 12px 32px rgba(33,36,103,.1); transition: transform .18s, box-shadow .18s, border-color .18s; }
 .svc-card:hover { transform: translateY(-5px); border-color: var(--page-gold); box-shadow: 0 18px 40px rgba(33,36,103,.2); }
 .svc-card-img { aspect-ratio: 16 / 9; background: #e9ebf4; overflow: hidden; }
@@ -103,13 +103,10 @@
   .svc-hero-visual::before { display: none; }
   .svc-wrap, .svc-hero-wrap { width: min(100% - 32px, 620px); }
   .svc-cards { grid-template-columns: 1fr 1fr; gap: 14px; }
-  .svc-cards:not(.is-expanded) > .svc-card:nth-child(n+3) { display: none; }
-  .svc-viewall-row { display: block; }
   .svc-band { padding-block: 52px; }
 }
 @media (max-width: 480px) {
   .svc-cards { grid-template-columns: 1fr; }
-  .svc-cards:not(.is-expanded) > .svc-card:nth-child(n+3) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -177,3 +174,18 @@
 .svc-richtext ul, .svc-richtext ol { margin: 0 0 14px; padding-left: 22px; }
 .svc-richtext li { margin-bottom: 6px; }
 .svc-richtext a { color: var(--page-teal); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Spacing: .landing-page p in style.css resets paragraph margins, so these need the extra class */
+.landing-page .svc-lede { margin-bottom: 26px; }
+.landing-page .svc-eyebrow { margin-bottom: 14px; }
+
+/* Darker teal so small numbers are readable on the pale tile */
+.svc-tile-n { color: #1a6e6d; }
+
+/* Phones: first 2 cards, then a "View all" button (added by page-animations.js).
+   Without JavaScript the class is never set, so every card stays visible. */
+@media (max-width: 620px) {
+  .svc-cards.is-collapsed > .svc-card:nth-child(n+3) { display: none; }
+  .svc-viewall-row { display: block; }
+  .svc-viewall { width: 100%; justify-content: center; min-height: 48px; cursor: pointer; }
+}

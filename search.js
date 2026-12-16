@@ -12,7 +12,7 @@
 
   var BASE = "/pagefind/";
   var modal = null;
-  var initialised = false;
+  var ui = null;
 
   function ensureCss() {
     if (document.getElementById("pf-css")) return;
@@ -58,13 +58,18 @@
     if (inp) try { inp.focus(); } catch (e) {}
   }
 
-  function openModal() {
+  function openModal(term) {
     ensureCss();
     if (!modal) buildModal();
     modal.hidden = false;
     document.body.style.overflow = "hidden";
 
-    if (initialised) { focusInput(); return; }
+    function ready() {
+      if (term) ui.triggerSearch(term);   // keep what was typed in the navbar
+      focusInput();
+    }
+
+    if (ui) { ready(); return; }
 
     function start() {
       if (!window.PagefindUI) {
@@ -74,14 +79,13 @@
         return;
       }
       try {
-        new window.PagefindUI({
+        ui = new window.PagefindUI({
           element: "#pf-search",
           showImages: false,
           showSubResults: true,
           resetStyles: true
         });
-        initialised = true;
-        focusInput();
+        ready();
       } catch (e) {}
     }
 
@@ -98,6 +102,25 @@
   });
   // The old search form submitted to "/" (did nothing). Intercept it → open search.
   forms.forEach(function (f) {
-    f.addEventListener("submit", function (e) { e.preventDefault(); openModal(); });
+    f.addEventListener("submit", function (e) { e.preventDefault();
+      var field = f.querySelector(".search-input");
+      openModal(field ? field.value.trim() : "");
+    });
+  });
+})();
+
+/* Mobile menu: close on a tap outside it, or with Escape. */
+(function () {
+  var toggle = document.getElementById("nav-toggle");
+  var header = document.querySelector(".site-header");
+  if (!toggle || !header) return;
+  document.addEventListener("click", function (e) {
+    if (!toggle.checked || header.contains(e.target) || e.target.closest(".cta-modal, .site-search-modal")) return;
+    toggle.checked = false;
+    e.preventDefault();   // this tap only closes the menu, it doesn't open what is underneath
+    e.stopPropagation();
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") toggle.checked = false;
   });
 })();

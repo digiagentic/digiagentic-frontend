@@ -141,3 +141,36 @@ if ("IntersectionObserver" in window && !motionPreference.matches) {
     layer.style.setProperty("--layer-delay", `${200 + i * 120}ms`);
   });
 }
+
+/* ── Service cards on phones: show 2, then "View all" ─────────────
+   The button is only visible on small screens (service-detail.css). */
+document.querySelectorAll(".svc-cards").forEach((grid, index) => {
+  const total = grid.querySelectorAll(".svc-card").length;
+  if (total < 3) return;
+
+  const label = grid.closest("#pillars") ? "layers" : "services";
+  const row = document.createElement("div");
+  const button = document.createElement("button");
+  grid.id = grid.id || `svc-cards-${index + 1}`;
+  row.className = "svc-viewall-row";
+  button.type = "button";
+  button.className = "svc-viewall";
+  button.setAttribute("aria-controls", grid.id);
+
+  const setCollapsed = (collapsed) => {
+    grid.classList.toggle("is-collapsed", collapsed);
+    button.setAttribute("aria-expanded", String(!collapsed));
+    button.textContent = collapsed ? `View all ${total} ${label}` : "Show less";
+  };
+
+  button.addEventListener("click", () => {
+    const collapse = !grid.classList.contains("is-collapsed");
+    setCollapsed(collapse);
+    // Closing removes cards above the button, so bring the list back into view.
+    if (collapse) grid.scrollIntoView({ block: "start" });
+  });
+
+  setCollapsed(true);
+  row.append(button);
+  grid.after(row);
+});

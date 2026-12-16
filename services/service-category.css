@@ -1101,3 +1101,6 @@
     transition: none;
   }
 }
+
+/* Darker teal so small numbers are readable on the pale tile */
+.subservice-include-index { color: #1a6e6d; }

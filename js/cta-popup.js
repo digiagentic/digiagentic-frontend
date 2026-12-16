@@ -14,49 +14,54 @@
   "use strict";
 
   var API_URL = "https://api.digiagentic.in/api/contact/submit/";
+  var MAX_WORDS = 150;   // limit for "Your query"
   var SELECTOR =
     'a.button-primary[href$="#contact"],' +
     'a.button-light[href$="#contact"],' +
     'a.footer-cta-link[href$="#contact"],' +
+    'a.svc-hero-back[href$="#contact"],' +
+    'a[href$="#contact/"],' +          // links saved in the CMS with an extra slash
     'a.audit-btn,' +
     'a.services-cta-button';
 
   /* ---------- styles ---------- */
   var css =
-    '.cta-modal{position:fixed;inset:0;z-index:4000;display:flex;align-items:flex-start;justify-content:center;padding:clamp(16px,6vh,80px) 16px 16px;overflow-y:auto}' +
+    '.cta-modal{position:fixed;inset:0;z-index:4000;display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,6vh,80px) 16px 16px;overflow-y:auto}' +
     '.cta-modal[hidden]{display:none}' +
     '.cta-modal-backdrop{position:fixed;inset:0;background:rgba(13,13,18,.55);backdrop-filter:blur(3px)}' +
-    '.cta-modal-box{position:relative;width:100%;max-width:440px;background:#fff;border-radius:18px;padding:28px 26px 24px;box-shadow:0 30px 70px rgba(13,13,18,.4);font-family:"Lora",Georgia,serif}' +
-    '.cta-modal-close{position:absolute;top:12px;right:14px;width:34px;height:34px;border:none;background:transparent;font-size:1.7rem;line-height:1;color:#6b7186;cursor:pointer;border-radius:8px}' +
+    '.cta-modal-box{position:relative;width:100%;max-width:400px;background:#fff;border-radius:16px;padding:20px 20px 18px;box-shadow:0 30px 70px rgba(13,13,18,.4);font-family:"Lora",Georgia,serif}' +
+    '.cta-modal-close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:none;background:transparent;font-size:1.7rem;line-height:1;color:#6b7186;cursor:pointer;border-radius:8px}' +
     '.cta-modal-close:hover{color:#212467;background:#f5f6fa}' +
-    '.cta-modal-kicker{margin:0 0 8px;color:#208281;font-family:"Poppins",Arial,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}' +
-    '.cta-modal-box h2{margin:0 0 6px;color:#212467;font-family:"Poppins",Arial,sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}' +
-    '.cta-modal-sub{margin:0 0 18px;color:#6b7186;font-size:.92rem;line-height:1.5}' +
-    '.cta-modal-form{display:flex;flex-direction:column;gap:13px}' +
-    '.cta-modal-form label{display:flex;flex-direction:column;gap:5px;font-family:"Poppins",Arial,sans-serif;font-size:.78rem;font-weight:600;color:#212467}' +
-    '.cta-modal-form input,.cta-modal-form textarea{font-family:"Lora",Georgia,serif;font-size:.95rem;color:#0d0d12;padding:11px 13px;border:1px solid rgba(33,36,103,.22);border-radius:9px;background:#fff;width:100%;box-sizing:border-box}' +
+    '.cta-modal-box h2{margin:0 40px 2px 0;color:#212467;font-family:"Poppins",Arial,sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}' +
+    '.cta-modal-sub{margin:0 0 12px;color:#6b7186;font-size:.86rem;line-height:1.45}' +
+    '.cta-modal-form{display:flex;flex-direction:column;gap:10px}' +
+    '.cta-modal-form label{display:block;font-family:"Poppins",Arial,sans-serif;font-size:.78rem;font-weight:600;color:#212467}' +
+    '.cta-modal-form input,.cta-modal-form textarea{font-family:"Lora",Georgia,serif;font-size:16px;line-height:1.4;color:#0d0d12;margin-top:3px;padding:8px 12px;border:1px solid rgba(33,36,103,.22);border-radius:9px;background:#fff;display:block;width:100%;box-sizing:border-box}' +
     '.cta-modal-form input:focus,.cta-modal-form textarea:focus{outline:none;border-color:#208281;box-shadow:0 0 0 3px rgba(32,130,129,.15)}' +
-    '.cta-modal-form textarea{resize:vertical;min-height:70px}' +
+    '.cta-modal-form textarea{resize:vertical;min-height:62px}' +
+    '.cta-req{color:#c0392b}' +
+    '.cta-count{float:right;font-weight:400;color:#6b7186}' +
+    '.cta-count.over{color:#c0392b;font-weight:600}' +
+    '.cta-modal-form ::placeholder{color:#6b7186;opacity:.75}' +
     '.cta-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}' +
-    '.cta-modal-submit{margin-top:4px;min-height:50px;border:none;border-radius:8px;background:#fbc731;color:#212467;font-family:"Poppins",Arial,sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 8px 18px rgba(33,36,103,.14)}' +
+    '.cta-modal-submit{margin-top:2px;width:100%;min-height:46px;border:none;border-radius:8px;background:#fbc731;color:#212467;font-family:"Poppins",Arial,sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 8px 18px rgba(33,36,103,.14)}' +
     '.cta-modal-submit:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(33,36,103,.2)}' +
     '.cta-modal-submit:disabled{opacity:.6;cursor:default;transform:none}' +
     '.cta-modal-status{margin:6px 0 0;font-family:"Poppins",Arial,sans-serif;font-size:.86rem;font-weight:600;line-height:1.5}' +
     '.cta-modal-status.ok{color:#208281}.cta-modal-status.err{color:#c0392b}' +
     '.cta-modal-done{text-align:center;padding:14px 0 6px}' +
     '.cta-modal-done .cta-tick{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:#208281;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.7rem}' +
-    '.cta-modal-done h2{margin-bottom:8px}';
+    '.cta-modal-done h2{margin:0 0 8px}';
 
   /* ---------- markup ---------- */
   var contentHTML =
-    '<p class="cta-modal-kicker">Book a discovery call</p>' +
-    '<h2 id="cta-modal-title">Let’s understand your business</h2>' +
-    '<p class="cta-modal-sub">Share a few details and we’ll call you back within 24 hours. No obligation.</p>' +
+    '<h2 id="cta-modal-title"></h2>' +
+    '<p class="cta-modal-sub">We’ll call you back within 24 hours. No obligation.</p>' +
     '<form class="cta-modal-form" novalidate>' +
-      '<label>Name<input name="name" type="text" autocomplete="name" required maxlength="200" /></label>' +
-      '<label>Mobile number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required /></label>' +
+      '<label>Name <span class="cta-req" aria-hidden="true">*</span><input name="name" type="text" autocomplete="name" required maxlength="200" /></label>' +
+      '<label>Mobile number <span class="cta-req" aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required maxlength="24" /></label>' +
       '<label>Email <span style="font-weight:400;color:#6b7186">(optional)</span><input name="email" type="email" autocomplete="email" /></label>' +
-      '<label>Your query<textarea name="message" rows="3" required></textarea></label>' +
+      '<label>Your query <span class="cta-req" aria-hidden="true">*</span><span class="cta-count">0/' + MAX_WORDS + ' words</span><textarea name="message" rows="2" required></textarea></label>' +
       '<input class="cta-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '<button type="submit" class="cta-modal-submit">Submit</button>' +
       '<p class="cta-modal-status" role="status" aria-live="polite" hidden></p>' +
@@ -94,11 +99,38 @@
     var content = modal.querySelector(".cta-modal-content");
     content.innerHTML = contentHTML;
     content.querySelector(".cta-modal-form").addEventListener("submit", submit);
+    content.querySelector('[name="message"]').addEventListener("input", updateCount);
   }
 
-  function open(sourceLabel) {
+  // Indian mobile numbers are saved as 10 digits. Any other number needs its
+  // country code (+44...), so the team can always call back. Returns "" if invalid.
+  function cleanPhone(raw) {
+    var digits = raw.replace(/\D/g, "");
+    var plus = /^\s*(\+|00)/.test(raw);
+    var indian = digits.replace(/^(0091|91)(?=[6-9]\d{9}$)/, "");
+    if (/^[6-9]\d{9}$/.test(indian) && (!plus || /^(0091|91)/.test(digits))) return indian;
+    if (!plus) return "";
+    digits = digits.replace(/^00/, "");
+    if (/^91/.test(digits) && digits.length !== 12) return "";
+    return /^[1-9]\d{7,14}$/.test(digits) ? "+" + digits : "";
+  }
+
+  function countWords(text) {
+    var words = text.trim().match(/\S+/g);
+    return words ? words.length : 0;
+  }
+
+  function updateCount(e) {
+    var n = countWords(e.target.value);
+    var count = modal.querySelector(".cta-count");
+    count.textContent = n + "/" + MAX_WORDS + " words";
+    count.classList.toggle("over", n > MAX_WORDS);
+  }
+
+  function open(sourceLabel, isAudit) {
     if (!modal) build();
     renderForm();
+    modal.querySelector("#cta-modal-title").textContent = isAudit ? "Get your free audit" : "Book a discovery call";
     lastFocus = document.activeElement;
     // record which page/CTA the lead came from (shows in the admin inbox)
     modal.setAttribute("data-source", sourceLabel || document.title || location.pathname);
@@ -130,19 +162,19 @@
     }
 
     var name = (els["name"].value || "").trim();
-    var phoneRaw = (els["phone"].value || "").trim();
-    var phoneDigits = phoneRaw.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+    var phone = cleanPhone(els["phone"].value || "");
     var email = (els["email"].value || "").trim();
     var message = (els["message"].value || "").trim();
 
     if (name.length < 2) { show("Please enter your name.", false); els["name"].focus(); return; }
-    if (phoneDigits.length !== 10) { show("Please enter a valid 10-digit mobile number.", false); els["phone"].focus(); return; }
+    if (!phone) { show("Please enter a valid mobile number. Outside India, add your country code, like +44.", false); els["phone"].focus(); return; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show("Please enter a valid email, or leave it blank.", false); els["email"].focus(); return; }
     if (message.length < 3) { show("Please tell us briefly what you need.", false); els["message"].focus(); return; }
+    if (countWords(message) > MAX_WORDS) { show("Please keep your query to " + MAX_WORDS + " words or fewer.", false); els["message"].focus(); return; }
 
     var payload = {
       name: name,
-      phone: phoneDigits,
+      phone: phone,
       email: email,
       message: message,
       // keep within the server's 200-char limit on service_interest
@@ -188,7 +220,7 @@
     if (!link) return;
     e.preventDefault();
     var label = ((link.textContent || "").trim() + "  —  " + location.pathname).slice(0, 180);
-    open(label);
+    open(label, link.matches(".audit-btn") || /audit/i.test(link.textContent));
   });
 
   /* ---------- keyboard: Escape closes, Tab trapped inside the modal ---------- */
