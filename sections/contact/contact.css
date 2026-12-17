@@ -115,3 +115,60 @@
     padding: 22px 18px;
   }
 }
+
+/* ---- /contact/ page ---- */
+.contact-section--page {
+  padding-block: 24px 88px;
+}
+
+.contact-section--page .contact-copy h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.contact-details {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-details li {
+  padding: 14px 0;
+  border-top: 1px solid rgba(33, 36, 103, 0.14);
+}
+
+.contact-details b {
+  display: block;
+  color: var(--page-slate);
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.contact-details a,
+.contact-details span {
+  color: var(--page-indigo);
+  overflow-wrap: anywhere;
+}
+
+.contact-details a {
+  display: inline-block;
+  padding-block: 4px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-section--page .form-status {
+  margin: 14px 0 0;
+  color: var(--page-teal);
+  font-weight: 600;
+}
+
+.contact-section--page .form-status.is-error {
+  color: #c0392b;
+}
+
+.contact-section--page .form-status:empty {
+  display: none;
+}
